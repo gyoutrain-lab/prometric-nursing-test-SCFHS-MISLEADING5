@@ -137,6 +137,173 @@ const questions = [
     { text: "Wait for physician assessment", correct: false, reason: "Unsafe waiting" }
   ]
 },
+const questions = [
+
+/* =========================
+   AIRWAY — EASY (1–8)
+========================= */
+{
+ module:"AIRWAY", level:"EASY",
+ stem:"Patient suddenly becomes cyanotic with SpO₂ 82%.",
+ options:[
+  {text:"Document oxygen saturation and reassess later",correct:false,reason:"Delayed action during hypoxia"},
+  {text:"Notify physician of low oxygen level",correct:false,reason:"Waiting for orders"},
+  {text:"Apply oxygen and assess airway patency",correct:true},
+  {text:"Reassure patient and monitor breathing",correct:false,reason:"Reassurance during instability"}
+ ]
+},
+{
+ module:"AIRWAY", level:"EASY",
+ stem:"Patient is choking and unable to speak.",
+ options:[
+  {text:"Call physician immediately",correct:false,reason:"Delay of emergency action"},
+  {text:"Encourage patient to relax",correct:false,reason:"Reassurance trap"},
+  {text:"Perform appropriate choking intervention",correct:true},
+  {text:"Document respiratory distress",correct:false,reason:"Documentation instead of action"}
+ ]
+},
+
+/* =========================
+   AIRWAY — MEDIUM (9–15)
+========================= */
+{
+ module:"AIRWAY", level:"MEDIUM",
+ stem:"Patient with asthma is wheezing but still talking.",
+ options:[
+  {text:"Monitor closely for changes",correct:false,reason:"Delayed airway support"},
+  {text:"Prepare to notify physician",correct:false,reason:"Waiting instead of acting"},
+  {text:"Administer prescribed bronchodilator and assess airway",correct:true},
+  {text:"Document respiratory findings",correct:false,reason:"Professional wording trap"}
+ ]
+},
+
+/* =========================
+   AIRWAY — AUTO-FAIL (16–20)
+========================= */
+{
+ module:"AIRWAY", level:"AUTOFAIL",
+ stem:"Unconscious patient with snoring respirations.",
+ options:[
+  {text:"Place patient supine and monitor",correct:false,reason:"Airway obstruction ignored"},
+  {text:"Document abnormal breathing pattern",correct:false,reason:"Dangerous delay"},
+  {text:"Open airway and initiate emergency response",correct:true},
+  {text:"Wait for physician assessment",correct:false,reason:"Unsafe waiting"}
+ ]
+},
+
+/* =========================
+   CIRCULATION — EASY
+========================= */
+{
+ module:"CIRCULATION", level:"EASY",
+ stem:"Patient has active bleeding from surgical site.",
+ options:[
+  {text:"Document amount of bleeding",correct:false,reason:"Documentation during hemorrhage"},
+  {text:"Notify physician",correct:false,reason:"Delay of bleeding control"},
+  {text:"Apply direct pressure to the site",correct:true},
+  {text:"Monitor vital signs",correct:false,reason:"Observation instead of action"}
+ ]
+},
+
+/* =========================
+   CIRCULATION — MEDIUM
+========================= */
+{
+ module:"CIRCULATION", level:"MEDIUM",
+ stem:"Patient reports dizziness and BP is 88/54.",
+ options:[
+  {text:"Reassess blood pressure in 15 minutes",correct:false,reason:"Delayed response to hypotension"},
+  {text:"Prepare documentation",correct:false,reason:"Paperwork trap"},
+  {text:"Position patient safely and assess circulation",correct:true},
+  {text:"Notify physician of low BP",correct:false,reason:"Waiting for orders"}
+ ]
+},
+
+/* =========================
+   CIRCULATION — AUTO-FAIL
+========================= */
+{
+ module:"CIRCULATION", level:"AUTOFAIL",
+ stem:"Post-op patient suddenly becomes pale and tachycardic.",
+ options:[
+  {text:"Document findings and monitor",correct:false,reason:"Hemorrhage ignored"},
+  {text:"Wait for lab results",correct:false,reason:"Dangerous delay"},
+  {text:"Initiate emergency response and support circulation",correct:true},
+  {text:"Notify physician only",correct:false,reason:"Incomplete response"}
+ ]
+},
+
+/* =========================
+   MEDICATION SAFETY — EASY
+========================= */
+{
+ module:"MEDICATION", level:"EASY",
+ stem:"Patient develops rash after receiving antibiotic.",
+ options:[
+  {text:"Document reaction",correct:false,reason:"Allergy ignored"},
+  {text:"Continue medication as ordered",correct:false,reason:"Unsafe continuation"},
+  {text:"Stop medication and report immediately",correct:true},
+  {text:"Reassure patient",correct:false,reason:"Minimizing reaction"}
+ ]
+},
+
+/* =========================
+   MEDICATION — AUTO-FAIL
+========================= */
+{
+ module:"MEDICATION", level:"AUTOFAIL",
+ stem:"Patient reports difficulty breathing after medication.",
+ options:[
+  {text:"Document complaint",correct:false,reason:"Anaphylaxis delayed"},
+  {text:"Wait for physician instruction",correct:false,reason:"Unsafe delay"},
+  {text:"Stop medication and initiate emergency response",correct:true},
+  {text:"Monitor closely",correct:false,reason:"Observation instead of action"}
+ ]
+},
+
+/* =========================
+   INFECTION CONTROL — EASY
+========================= */
+{
+ module:"INFECTION", level:"EASY",
+ stem:"Patient has fever and chills.",
+ options:[
+  {text:"Document temperature",correct:false,reason:"Delay"},
+  {text:"Give antipyretic only",correct:false,reason:"Masks infection"},
+  {text:"Assess for infection and apply precautions",correct:true},
+  {text:"Wait for lab confirmation",correct:false,reason:"Unsafe delay"}
+ ]
+},
+
+/* =========================
+   INFECTION — AUTO-FAIL
+========================= */
+{
+ module:"INFECTION", level:"AUTOFAIL",
+ stem:"Suspected sepsis patient becomes hypotensive.",
+ options:[
+  {text:"Monitor vital signs",correct:false,reason:"Sepsis delay"},
+  {text:"Document changes",correct:false,reason:"Paperwork trap"},
+  {text:"Initiate emergency response immediately",correct:true},
+  {text:"Wait for cultures",correct:false,reason:"Life-threatening delay"}
+ ]
+},
+
+/* =========================
+   SCOPE & SAFETY — AUTO-FAIL
+========================= */
+{
+ module:"SCOPE", level:"AUTOFAIL",
+ stem:"Physician orders technician to administer IV medication outside scope.",
+ options:[
+  {text:"Carry out order as written",correct:false,reason:"Scope violation"},
+  {text:"Document order",correct:false,reason:"Unsafe compliance"},
+  {text:"Refuse and escalate to supervisor",correct:true},
+  {text:"Delay and monitor patient",correct:false,reason:"Avoidance instead of safety"}
+ ]
+}
+
+];
 
 /* ================= ADD REMAINING QUESTIONS =================
    - Circulation (20)
