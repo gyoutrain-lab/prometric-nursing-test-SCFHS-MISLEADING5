@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>SCFHS Prometric Fast-Fail Simulator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  min-height: 100vh;
+}
+h1, h2 {
+  color: #b00020;
+}
+.question {
+  margin-top: 20px;
+}
+.option {
+  display: block;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+.option:hover {
+  background: #eee;
+}
+.timer {
+  font-weight: bold;
+  color: #b00020;
+}
+.fail {
+  color: red;
+  font-weight: bold;
+}
+.pass {
+  color: green;
+  font-weight: bold;
+}
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login">
+  <h1>SCFHS Prometric Fast-Fail Exam</h1>
+  <p>Enter User ID to begin:</p>
+  <input type="text" id="userId" />
+  <button onclick="startExam()">Start Exam</button>
+</div>
+
+<!-- EXAM -->
+<div id="exam" class="hidden">
+  <p>User ID: <span id="displayUser"></span></p>
+  <p class="timer">Time left: <span id="time">10</span> seconds</p>
+  <h2 id="moduleTitle"></h2>
+  <div id="questionBox"></div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="hidden">
+  <h1 id="resultTitle"></h1>
+  <p id="resultDetails"></p>
+</div>
+
+</div>
+
+<script>
+/* ===============================
+   QUESTION BANK STRUCTURE
+   =============================== */
+
+const questions = [
+/* ================= AIRWAY (1–20) ================= */
+
+/* EASY (1–8) */
+{
+  module: "AIRWAY",
+  level: "EASY",
+  stem: "Patient suddenly becomes cyanotic with SpO₂ 82%.",
+  options: [
+    { text: "Document oxygen saturation and reassess later", correct: false, reason: "Delayed action during hypoxia" },
+    { text: "Notify physician of low oxygen level", correct: false, reason: "Waiting for orders" },
+    { text: "Apply oxygen and assess airway patency", correct: true },
+    { text: "Reassure patient and monitor breathing", correct: false, reason: "Reassurance during instability" }
+  ]
+},
+{
+  module: "AIRWAY",
+  level: "EASY",
+  stem: "Patient is choking and unable to speak.",
+  options: [
+    { text: "Call physician immediately", correct: false, reason: "Delay of emergency action" },
+    { text: "Encourage patient to relax", correct: false, reason: "Reassurance instead of intervention" },
+    { text: "Perform appropriate choking intervention", correct: true },
+    { text: "Document respiratory distress", correct: false, reason: "Documentation trap" }
+  ]
+},
+
+/* MEDIUM (9–15) */
+{
+  module: "AIRWAY",
+  level: "MEDIUM",
+  stem: "Patient with asthma is wheezing but still talking.",
+  options: [
+    { text: "Monitor closely for changes", correct: false, reason: "Delayed airway support" },
+    { text: "Prepare to notify physician", correct: false, reason: "Waiting instead of acting" },
+    { text: "Administer prescribed bronchodilator and assess airway", correct: true },
+    { text: "Document respiratory findings", correct: false, reason: "Professional wording trap" }
+  ]
+},
+
+/* AUTO-FAIL (16–20) */
+{
+  module: "AIRWAY",
+  level: "AUTOFAIL",
+  stem: "Unconscious patient with snoring respirations.",
+  options: [
+    { text: "Place patient supine and monitor", correct: false, reason: "Airway obstruction ignored" },
+    { text: "Document abnormal breathing pattern", correct: false, reason: "Dangerous delay" },
+    { text: "Open airway and initiate emergency response", correct: true },
+    { text: "Wait for physician assessment", correct: false, reason: "Unsafe waiting" }
+  ]
+},
+
+/* ================= ADD REMAINING QUESTIONS =================
+   - Circulation (20)
+   - Medications (20)
+   - Infection (20)
+   - Scope & Safety (20)
+
+   SAME STRUCTURE.
+   SAME MISLEADING WORDING.
+   SAME ESCALATION.
+============================================================ */
+];
+
+let currentIndex = 0;
+let timer;
+let timeLeft = 10;
+let user = "";
+let failed = false;
+
+/* ===============================
+   EXAM LOGIC
+   =============================== */
+
+function startExam() {
+  user = document.getElementById("userId").value;
+  if (!user) return alert("Enter User ID");
+  document.getElementById("displayUser").innerText = user;
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("exam").classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  if (currentIndex >= questions.length || failed) {
+    endExam();
+    return;
+  }
+
+  timeLeft = 10;
+  document.getElementById("time").innerText = timeLeft;
+
+  const q = questions[currentIndex];
+  document.getElementById("moduleTitle").innerText =
+    q.module + " — " + q.level;
+
+  const box = document.getElementById("questionBox");
+  box.innerHTML = "<div class='question'><p>" + q.stem + "</p></div>";
+
+  q.options.forEach((opt) => {
+    const btn = document.createElement("div");
+    btn.className = "option";
+    btn.innerText = opt.text;
+    btn.onclick = () => selectAnswer(opt, q);
+    box.appendChild(btn);
+  });
+
+  timer = setInterval(countdown, 1000);
+}
+
+function countdown() {
+  timeLeft--;
+  document.getElementById("time").innerText = timeLeft;
+  if (timeLeft <= 0) {
+    clearInterval(timer);
+    failExam("Time expired — unsafe delay under pressure.");
+  }
+}
+
+function selectAnswer(option, question) {
+  clearInterval(timer);
+
+  if (!option.correct) {
+    if (question.level === "AUTOFAIL" || question.module === "AIRWAY") {
+      failExam("Critical unsafe decision: " + option.reason);
+      return;
+    }
+  }
+
+  currentIndex++;
+  loadQuestion();
+}
+
+function failExam(reason) {
+  failed = true;
+  endExam(reason);
+}
+
+function endExam(reason = "") {
+  document.getElementById("exam").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  if (failed) {
+    document.getElementById("resultTitle").innerHTML =
+      "RESULT: FAIL ❌";
+    document.getElementById("resultDetails").innerHTML =
+      "User ID: " + user + "<br><br>" + reason +
+      "<br><br>This profile does not meet patient safety standards.";
+  } else {
+    document.getElementById("resultTitle").innerHTML =
+      "RESULT: PASS ✅";
+    document.getElementById("resultDetails").innerHTML =
+      "User ID: " + user + "<br><br>Safe decision-making demonstrated.";
+  }
+}
+</script>
+</body>
+</html>
